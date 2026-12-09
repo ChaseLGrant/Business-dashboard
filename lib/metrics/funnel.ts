@@ -89,8 +89,11 @@ export function funnel(ds: Dataset, offerCode: string, range: { start: string; e
   };
   const rows: FunnelRow[] = [];
   stages.forEach((s, i) => {
-    const reached = cohort.filter((d) => maxOrd(d) >= i);
-    const prevReached = i > 0 ? cohort.filter((d) => maxOrd(d) >= i - 1) : null;
+    // cohort basis: deals whose first stage fell in the range, followed to wherever they got (skips count as passed).
+    // activity basis: deals that entered this stage during the range; no stage-to-stage rate (mixed cohorts).
+    const entered = deals.filter((d) => inRange(ev.get(d.id)?.get(s.code)?.at, range, ds.timezone));
+    const reached = basis === "cohort" ? cohort.filter((d) => maxOrd(d) >= i) : entered;
+    const prevReached = basis === "cohort" && i > 0 ? cohort.filter((d) => maxOrd(d) >= i - 1) : null;
     const gaps: number[] = [];
     if (i > 0) for (const d of reached) {
       const a = ev.get(d.id)?.get(stages[i - 1].code)?.at; const b = ev.get(d.id)?.get(s.code)?.at;
@@ -103,7 +106,7 @@ export function funnel(ds: Dataset, offerCode: string, range: { start: string; e
     });
     rows.push({
       code: s.code, name: s.name, ordinal: s.ordinal, reached: reached.length,
-      enteredInPeriod: deals.filter((d) => inRange(ev.get(d.id)?.get(s.code)?.at, range, ds.timezone)).length,
+      enteredInPeriod: entered.length,
       convFromPrev: prevReached ? { num: reached.length, den: prevReached.length } : null,
       medianDaysFromPrev: median(gaps), stalled, currentlyAt: currentlyAt.length,
     });

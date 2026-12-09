@@ -228,5 +228,12 @@ export function buildDemo(now = new Date(), days = 150): Builder {
   b.ds.goals.push({ id: crypto.randomUUID(), offerId: null, metric: "net_cash", month: ms, target: 3500000 }, { id: crypto.randomUUID(), offerId: null, metric: "qualified_leads", month: ms, target: 60 },
     { id: crypto.randomUUID(), offerId: null, metric: "attended_calls", month: ms, target: 30 }, { id: crypto.randomUUID(), offerId: null, metric: "new_customers", month: ms, target: 40 },
     { id: crypto.randomUUID(), offerId: null, metric: "ad_spend", month: ms, target: 200000 });
+  // Realism: placement deals untouched for 45+ days before a deposit are closed out as lost, as a real pipeline would be.
+  for (const d of b.ds.deals) {
+    const stale = now.getTime() - d.createdAt.getTime() > 45 * 86400000;
+    if (d.status === "open" && stale && !["deposit_paid", "committed", "placement_completed"].includes(d.stageCode)) {
+      d.status = "lost"; d.lossReason = "Went cold (no reply after follow-ups)"; d.nextAction = null; d.nextActionDue = null;
+    }
+  }
   return b;
 }

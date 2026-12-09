@@ -46,7 +46,7 @@ export interface Filters {
   audience: string | null; model: AttributionModel; lookback: number; basis: "activity" | "cohort"; query: string;
 }
 
-export function filtersFrom(sp: SP, ds: Dataset): Filters {
+export function filtersFrom(sp: SP, ds: Dataset, defaults: { basis?: "activity" | "cohort" } = {}): Filters {
   const now = new Date();
   const today = todayLocal(now, ds.timezone);
   const range = resolveRange(sp1(sp, "range"), today, sp1(sp, "from"), sp1(sp, "to"));
@@ -61,12 +61,12 @@ export function filtersFrom(sp: SP, ds: Dataset): Filters {
     audience: sp1(sp, "audience") || null,
     model: model && ["first_touch", "last_non_direct", "self_reported"].includes(model) ? model : ds.settings.attributionModel,
     lookback: Number.isFinite(lb) && lb > 0 ? lb : ds.settings.lookbackDays,
-    basis: sp1(sp, "basis") === "cohort" ? "cohort" : "activity", query: q.toString(),
+    basis: sp1(sp, "basis") === "cohort" || sp1(sp, "basis") === "activity" ? (sp1(sp, "basis") as "activity" | "cohort") : defaults.basis ?? "activity", query: q.toString(),
   };
 }
 
-export async function pageContext(spP: Promise<SP>) {
+export async function pageContext(spP: Promise<SP>, defaults: { basis?: "activity" | "cohort" } = {}) {
   const sp = await spP;
   const [business, businesses, ds] = await Promise.all([getBusiness(), getBusinesses(), getDataset()]);
-  return { sp, business, businesses, ds, f: filtersFrom(sp, ds) };
+  return { sp, business, businesses, ds, f: filtersFrom(sp, ds, defaults) };
 }

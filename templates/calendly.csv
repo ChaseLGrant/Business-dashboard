@@ -1,0 +1,2 @@
+Invitee UUID,Event type,Booked at,Start time,Status,Canceled at,Rescheduled to (new invitee UUID),Rescheduled from (old invitee UUID),Invitee email,Invitee name,lead_ref,Outcome,Marked as no-show,Qualified call,Outcome recorded by
+inv_8d1f0c,Placement review call,2026-12-04T19:00:00Z,2026-12-07T01:00:00Z,active,,,,parentb@example.com,Sample Parent B,,,,,

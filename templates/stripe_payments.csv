@@ -1,0 +1,2 @@
+Payment ID,Created (UTC),Amount,Amount refunded,Refunded date (UTC),Fee,Tax,Status,Customer email,Customer name,Description,Invoice ID,Subscription ID,Price ID,lead_ref (metadata),offer (metadata),plan (metadata),Payment kind,renewal_mode (metadata)
+ch_3Qexample0001,2026-12-08 21:14:00,3000.00,0.00,,87.30,0,Paid,parentb@example.com,Sample Parent B,All-In Placement deposit,,,,,placement,placement_standard,,

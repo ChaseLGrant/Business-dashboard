@@ -2,7 +2,7 @@ import type { Rate } from "./types";
 
 export function usd(cents: number | null | undefined, o: { precise?: boolean; signed?: boolean } = {}): string {
   if (cents == null || !Number.isFinite(cents)) return "—";
-  const v = Math.round(cents) / 100;
+  const v = Math.round(cents) / 100 || 0; // no "-$0.00"
   const s = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: o.precise || Math.abs(v) < 100 ? 2 : 0, maximumFractionDigits: o.precise || Math.abs(v) < 100 ? 2 : 0 }).format(v);
   return o.signed && v > 0 ? "+" + s : s;
 }

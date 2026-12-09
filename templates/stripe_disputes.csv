@@ -1,0 +1,2 @@
+Dispute ID,Charge ID,Amount,Dispute fee,Status,Created (UTC),Funds withdrawn at,Funds reinstated at,Closed at
+dp_example01,ch_3Qexample0001,20.00,15.00,lost,2026-12-10 10:00:00,2026-12-10 10:00:00,,2026-12-28 10:00:00

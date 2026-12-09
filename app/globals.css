@@ -104,3 +104,20 @@ details > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .login form { display: grid; gap: 10px; }
 .split { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 code { font-family: var(--mono); font-size: 12px; background: var(--bg); padding: 1px 4px; border-radius: 4px; word-break: break-all; }
+
+/* layout hardening: nav always reachable, nothing overflows the phone viewport */
+.top-inner { flex-wrap: wrap; }
+.nav { min-width: 0; }
+.grid > * { min-width: 0; }
+.card { overflow-x: auto; }
+.card table { width: 100%; }
+.pill { white-space: normal; }
+@media (max-width: 1250px) {
+  .nav { order: 10; flex-basis: 100%; border-top: 1px solid var(--line); padding-top: 6px; }
+  .top-inner > form:first-of-type { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  .top-inner { padding: 6px 10px; gap: 8px; }
+  .top-inner select { max-width: 190px; }
+  .card td, .card th { padding-left: 4px; padding-right: 4px; }
+}

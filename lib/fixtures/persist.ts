@@ -5,7 +5,7 @@ import { createBusiness } from "../business";
 
 const snake = (k: string) => k.replace(/[A-Z]/g, (c) => "_" + c.toLowerCase());
 
-async function insert(tx: Tx, table: string, rows: Record<string, unknown>[], b: string, importId: string | null, drop: string[] = []) {
+async function insert(tx: Tx, table: string, rows: readonly object[], b: string, importId: string | null, drop: string[] = []) {
   if (!rows.length) return;
   for (let i = 0; i < rows.length; i += 400) {
     const chunk = rows.slice(i, i + 400).map((r) => {

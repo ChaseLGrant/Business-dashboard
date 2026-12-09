@@ -19,7 +19,7 @@ export function Nav() {
   return (
     <nav className="nav">
       {LINKS.map((l, i) => l === "|" ? <span key={i} className="sep" /> : (
-        <Link key={l[0]} href={l[0] + q} className={(l[0] === "/" ? path === "/" : path.startsWith(l[0])) ? "on" : ""}>{l[1]}</Link>
+        <Link key={l[0]} prefetch={false} href={l[0] + q} className={(l[0] === "/" ? path === "/" : path.startsWith(l[0])) ? "on" : ""}>{l[1]}</Link>
       ))}
     </nav>
   );
@@ -27,7 +27,7 @@ export function Nav() {
 
 export interface FilterOpt { key: string; label: string; options: [string, string][] }
 
-export function FilterBar({ show, extra }: { show: string[]; extra?: FilterOpt[] }) {
+export function FilterBar({ show, extra, basisDefault = "activity" }: { show: string[]; extra?: FilterOpt[]; basisDefault?: string }) {
   const router = useRouter(); const path = usePathname(); const sp = useSearchParams();
   const [pending, start] = useTransition();
   const [range, setRange] = useState(sp.get("range") ?? "mtd");
@@ -64,7 +64,7 @@ export function FilterBar({ show, extra }: { show: string[]; extra?: FilterOpt[]
       {show.includes("audience") && sel("audience", "Audience", [["", "All temperatures"], ["cold", "Cold"], ["warm", "Warm"], ["hot", "Hot"], ["mixed", "Mixed"], ["unknown", "Unknown"]])}
       {show.includes("model") && sel("model", "Attribution", [["", "Saved default"], ["first_touch", "First touch"], ["last_non_direct", "Last non-direct"], ["self_reported", "Self-reported"]])}
       {show.includes("model") && <label>Lookback (days)<input type="number" min={1} max={365} style={{ width: 80 }} defaultValue={sp.get("lookback") ?? ""} placeholder="saved" onBlur={(e) => set("lookback", e.target.value)} /></label>}
-      {show.includes("basis") && sel("basis", "Date basis", [["activity", "Activity in period"], ["cohort", "Outcomes of leads acquired in period"]], "activity")}
+      {show.includes("basis") && sel("basis", "Date basis", [["activity", "Activity in period"], ["cohort", "Outcomes of leads acquired in period"]], basisDefault)}
       {extra?.map((x) => sel(x.key, x.label, x.options))}
       <span style={{ flex: 1 }} />
       <SaveView path={path} query={sp.toString()} />

@@ -1,0 +1,5 @@
+{
+  "crons": [
+    { "path": "/api/cron/sync?days=7", "schedule": "17 13 * * *" }
+  ]
+}

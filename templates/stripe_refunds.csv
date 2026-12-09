@@ -1,0 +1,2 @@
+Refund ID,Charge ID,Amount,Created (UTC),Status,Reason
+re_3Qexample0001,ch_3Qexample0001,500.00,2026-12-18 17:00:00,succeeded,requested_by_customer
