@@ -164,7 +164,7 @@ ch_3,2026-12-16 18:00:00,3000.00,87.30,Paid,lee@example.com,placement`);
     const unscoped = await app.begin((tx) => (tx as unknown as Tx)`select count(*)::int as n from payments`);
     expect(mine[0].n).toBeGreaterThan(0);
     expect(theirs[0].n).toBe(0);
-    expect((unscoped as { n: number }[])[0].n).toBe(0);
+    expect((unscoped as unknown as { n: number }[])[0].n).toBe(0);
     await (app as unknown as postgres.Sql).end();
   });
 });
